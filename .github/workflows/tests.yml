@@ -2,7 +2,9 @@ name: Tests
 
 on:
   pull_request:
-    branches: [master]
+    # No branch filter: this must report on every pull request, whatever the base is named.
+    # A filter naming one branch silently stops matching the day that branch is renamed, and a
+    # required check that never reports blocks every merge for good.
     # No path filter: this workflow is meant to gate merges as a required status check, and a
     # required check that never reports (a docs-only pull request) blocks the merge for good.
   workflow_dispatch:

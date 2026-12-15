@@ -4,7 +4,8 @@ name: Checks
 # The Testbench suite runs in tests.yml.
 on:
   pull_request:
-    branches: [master]
+    # No branch filter: Composer validate and PHP syntax are required checks, and a filter
+    # naming one branch stops matching the day that branch is renamed, blocking every merge.
   workflow_dispatch:
 
 concurrency:
