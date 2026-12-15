@@ -9,6 +9,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- The default branch is `main`, renamed from `master`. GitHub redirects the old name and retargets
+  clones, and the branch ruleset targets the default branch rather than a name, so it followed the
+  rename on its own.
+- CI no longer filters on a branch name. `tests.yml` and `laravel.yml` gated on
+  `pull_request: branches: [master]`, and Composer validate and PHP syntax are required status
+  checks, so the rename would have left them matching nothing: a required check that never reports
+  blocks every merge, including the one that would fix it.
 - `CODE_OF_CONDUCT.md` is the three-line pointer to the org code of conduct; the full Contributor Covenant copy it replaces is the org file it points to.
 
 ## [0.2.1] - 2026-10-20
